@@ -55,27 +55,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="flex items-center justify-center h-screen bg-background">
         <div className="flex flex-col items-center gap-4">
-           <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-12 w-12 text-primary"
-            >
-              <path d="M21 10a8.5 8.5 0 0 0-17 0" />
-              <path d="M6.3 15.3A7.5 7.5 0 0 0 12 18a7.5 7.5 0 0 0 5.7-2.7" />
-              <path d="M21 10c0 4.2-2.8 7.5-6.3 9" />
-              <path d="M3 10c0 4.2 2.8 7.5 6.3 9" />
-              <path d="M12 2v2" />
-              <path d="M12 18v2" />
-            </svg>
           <p className="text-muted-foreground">Loading ZypMart...</p>
         </div>
       </div>
