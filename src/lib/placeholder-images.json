@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "apples",
+      "description": "A basket of fresh red apples.",
+      "imageUrl": "https://images.unsplash.com/photo-1722553908840-f933748f385c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmcmVzaCUyMGFwcGxlc3xlbnwwfHx8fDE3NjgxMTgzNDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh apples"
+    },
+    {
+      "id": "bread",
+      "description": "A loaf of freshly baked artisan bread.",
+      "imageUrl": "https://images.unsplash.com/photo-1534620808146-d33bb39128b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhcnRpc2FuJTIwYnJlYWR8ZW58MHx8fHwxNzY4MDcxMzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artisan bread"
+    },
+    {
+      "id": "milk",
+      "description": "A glass bottle of milk.",
+      "imageUrl": "https://images.unsplash.com/photo-1576186726183-9bd8aa9fa6d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxib3R0bGUlMjBtaWxrfGVufDB8fHx8MTc2ODE1NTI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bottle milk"
+    },
+    {
+      "id": "eggs",
+      "description": "A carton of brown eggs.",
+      "imageUrl": "https://images.unsplash.com/photo-1759082495730-2a5090278e7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXJ0b24lMjBlZ2dzfGVufDB8fHx8MTc2ODA3MTM2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "carton eggs"
+    },
+    {
+      "id": "chicken",
+      "description": "Raw chicken breasts on a cutting board.",
+      "imageUrl": "https://images.unsplash.com/photo-1642102904019-2eb4c4d2b492?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyYXclMjBjaGlja2VufGVufDB8fHx8MTc2ODExODM0NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "raw chicken"
+    },
+    {
+      "id": "bananas",
+      "description": "A bunch of ripe bananas.",
+      "imageUrl": "https://images.unsplash.com/photo-1757332050958-b797a022c910?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyaXBlJTIwYmFuYW5hc3xlbnwwfHx8fDE3NjgwNDM4MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ripe bananas"
+    },
+    {
+      "id": "spinach",
+      "description": "A bowl of fresh spinach leaves.",
+      "imageUrl": "https://images.unsplash.com/photo-1618788856642-8e491177d973?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmcmVzaCUyMHNwaW5hY2h8ZW58MHx8fHwxNzY4MTU1Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh spinach"
+    },
+    {
+      "id": "pasta",
+      "description": "Assorted types of dry pasta.",
+      "imageUrl": "https://images.unsplash.com/photo-1601751911508-fd69ffc08fa2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkcnklMjBwYXN0YXxlbnwwfHx8fDE3NjgxMjE0OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dry pasta"
+    }
+  ]
 }
