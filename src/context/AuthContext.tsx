@@ -5,7 +5,6 @@ import { onAuthStateChanged, User } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
 import type { AppUser, UserRole } from "@/lib/types";
-import { Skeleton } from "@/components/ui/skeleton";
 
 interface AuthContextType {
   user: User | null;
@@ -21,10 +20,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [appUser, setAppUser] = useState<AppUser | null>(null);
   const [role, setRole] = useState<UserRole | null>(null);
   const [loading, setLoading] = useState(true);
+  const [clientSide, setClientSide] = useState(false);
 
   useEffect(() => {
+    setClientSide(true);
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setLoading(true);
       setUser(user);
       if (user) {
         try {
@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => unsubscribe();
   }, []);
 
-  if (loading) {
+  if (loading && clientSide) {
     return (
       <div className="flex items-center justify-center h-screen bg-background">
         <div className="flex flex-col items-center gap-4">
@@ -61,6 +61,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         </div>
       </div>
     );
+  }
+  
+  if (!clientSide) {
+    return null;
   }
 
   return (
