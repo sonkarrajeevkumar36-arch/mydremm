@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { CartProvider } from '@/context/CartContext';
-import { Header } from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/toaster';
+import { BottomNav } from '@/components/layout/BottomNav';
+import { TopAppBar } from '@/components/layout/TopAppBar';
 
 export const metadata: Metadata = {
   title: 'ZYPSO mart - Freshness Delivered',
@@ -22,16 +23,17 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased min-h-screen bg-background">
-        <AuthProvider>
-          <CartProvider>
-            <div className="relative flex min-h-screen flex-col">
-              <Header />
-              <main className="flex-1">{children}</main>
-            </div>
-            <Toaster />
-          </CartProvider>
-        </AuthProvider>
+      <body className="font-body antialiased">
+        <div className="app-container">
+          <AuthProvider>
+            <CartProvider>
+              <TopAppBar />
+              <main className="flex-1 pb-[72px]">{children}</main>
+              <BottomNav />
+              <Toaster />
+            </CartProvider>
+          </AuthProvider>
+        </div>
       </body>
     </html>
   );

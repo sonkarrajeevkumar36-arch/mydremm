@@ -1,7 +1,6 @@
 import { collection, query, where, getDocs, orderBy } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { auth } from "@/lib/firebase";
-import { headers } from "next/headers";
 import type { Order } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -44,52 +43,47 @@ export default async function OrdersPage() {
   const orders = await getOrders(userId);
 
   return (
-    <div className="container mx-auto py-8">
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-headline">My Orders</CardTitle>
-          <CardDescription>View your past and current orders.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {orders.length === 0 ? (
-            <div className="text-center py-16 border-2 border-dashed rounded-lg">
-                <p className="text-muted-foreground">You haven't placed any orders yet.</p>
-                <Button asChild className="mt-4">
-                    <Link href="/">Start Shopping</Link>
-                </Button>
-            </div>
-          ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="hidden sm:table-cell">Order ID</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Items</TableHead>
-                  <TableHead className="text-right">Total</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {orders.map((order) => (
-                  <TableRow key={order.id}>
-                    <TableCell className="hidden sm:table-cell font-mono text-xs text-muted-foreground">#{order.id.substring(0, 8)}</TableCell>
-                    <TableCell>{order.createdAt.toDate().toLocaleDateString()}</TableCell>
-                    <TableCell>
-                      <Badge variant={order.status === 'delivered' ? 'default' : 'secondary'}>
-                        {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
-                      </Badge>
-                    </TableCell>
-                     <TableCell>
-                       {order.items.reduce((acc, item) => acc + item.quantity, 0)}
-                    </TableCell>
-                    <TableCell className="text-right font-medium">{formatCurrency(order.total)}</TableCell>
-                  </TableRow>
+    <div className="p-4">
+      <h1 className="text-2xl font-bold mb-4">My Orders</h1>
+      {orders.length === 0 ? (
+        <div className="text-center py-16 border-2 border-dashed rounded-lg bg-card">
+            <p className="text-muted-foreground">You haven't placed any orders yet.</p>
+            <Button asChild className="mt-4">
+                <Link href="/">Start Shopping</Link>
+            </Button>
+        </div>
+      ) : (
+        <div className="space-y-4">
+        {orders.map((order) => (
+          <Card key={order.id} className="overflow-hidden">
+            <CardHeader className="flex flex-row justify-between items-start bg-muted/30 p-4">
+              <div>
+                <p className="font-semibold">Order #{order.id.substring(0, 7)}</p>
+                <p className="text-sm text-muted-foreground">{order.createdAt.toDate().toLocaleDateString()}</p>
+              </div>
+              <Badge variant={order.status === 'delivered' ? 'default' : 'secondary'}>
+                {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+              </Badge>
+            </CardHeader>
+            <CardContent className="p-4">
+              <div className="space-y-2">
+                {order.items.map(item => (
+                  <div key={item.productId} className="flex justify-between items-center text-sm">
+                    <p>{item.name} <span className="text-muted-foreground">x {item.quantity}</span></p>
+                    <p className="font-medium">{formatCurrency(item.price * item.quantity)}</p>
+                  </div>
                 ))}
-              </TableBody>
-            </Table>
-          )}
-        </CardContent>
-      </Card>
+              </div>
+              <div className="border-t my-2"></div>
+              <div className="flex justify-between font-bold">
+                <p>Total</p>
+                <p>{formatCurrency(order.total)}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+        </div>
+      )}
     </div>
   );
 }

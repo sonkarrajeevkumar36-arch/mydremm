@@ -4,8 +4,6 @@ import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
 import { AppUser } from "@/lib/types";
 import { redirect } from "next/navigation";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AdminSidebar } from "@/components/admin/AdminSidebar";
 
 async function getAdminUser() {
   return new Promise<AppUser | null>((resolve) => {
@@ -37,9 +35,8 @@ export default async function AdminLayout({
   }
 
   return (
-    <SidebarProvider>
-        <AdminSidebar user={adminUser} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
-    </SidebarProvider>
+    <div className="flex-1 p-4">
+      {children}
+    </div>
   );
 }
