@@ -9,15 +9,16 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { redirect } from "next/navigation";
+import { onAuthStateChanged, User } from "firebase/auth";
 
 
 // This is a workaround to get the current user on the server.
 // In a real app, you'd likely use a session management library.
-async function getCurrentUserId() {
-  return new Promise<string | null>((resolve) => {
-    const unsubscribe = auth.onAuthStateChanged((user) => {
+async function getCurrentUser(): Promise<User | null> {
+  return new Promise((resolve) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
       unsubscribe();
-      resolve(user ? user.uid : null);
+      resolve(user);
     });
   });
 }
@@ -34,13 +35,13 @@ async function getOrders(userId: string): Promise<Order[]> {
 }
 
 export default async function OrdersPage() {
-  const userId = await getCurrentUserId();
+  const user = await getCurrentUser();
 
-  if (!userId) {
+  if (!user) {
     redirect('/login');
   }
 
-  const orders = await getOrders(userId);
+  const orders = await getOrders(user.uid);
 
   return (
     <div className="p-4">
