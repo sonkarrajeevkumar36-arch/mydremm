@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBasket } from "lucide-react";
+import { ShoppingBasket, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UserNav } from "./UserNav";
 import { useAuth } from "@/hooks/useAuth";
@@ -18,8 +18,8 @@ export function Header() {
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <ShoppingBasket className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline">ZypMart</span>
+            <Sparkles className="h-6 w-6 text-primary" />
+            <span className="font-bold font-headline">ZYPSO mart</span>
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">

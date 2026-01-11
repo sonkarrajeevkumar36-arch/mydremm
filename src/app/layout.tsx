@@ -6,7 +6,7 @@ import { Header } from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'ZypMart - Your Fresh Grocery Stop',
+  title: 'ZYPSO mart - Freshness Delivered',
   description: 'Advanced Grocery Web App by Firebase Studio',
 };
 
