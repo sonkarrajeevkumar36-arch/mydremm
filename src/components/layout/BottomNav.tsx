@@ -6,13 +6,6 @@ import { Home, ListOrdered, User as UserIcon, ShoppingBasket, Tags } from "lucid
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 
-const navItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/categories", label: "Categories", icon: Tags },
-  { href: "/orders", label: "Orders", icon: ListOrdered },
-  { href: "/profile", label: "Profile", icon: UserIcon },
-];
-
 export function BottomNav() {
   const pathname = usePathname();
   const { appUser } = useAuth();
@@ -40,16 +33,16 @@ export function BottomNav() {
         {items.map(({ href, label, icon: Icon }) => {
           const isActive = pathname === href;
           return (
-            <Link href={href} key={label} legacyBehavior>
-              <a
-                className={cn(
-                  "flex flex-col items-center justify-center gap-1 text-muted-foreground transition-colors duration-200",
-                  isActive ? "text-primary" : "hover:text-primary/80"
-                )}
-              >
-                <Icon className="h-6 w-6" />
-                <span className="text-xs font-medium">{label}</span>
-              </a>
+            <Link
+              href={href}
+              key={label}
+              className={cn(
+                "flex flex-col items-center justify-center gap-1 text-muted-foreground transition-colors duration-200",
+                isActive ? "text-primary" : "hover:text-primary/80"
+              )}
+            >
+              <Icon className="h-6 w-6" />
+              <span className="text-xs font-medium">{label}</span>
             </Link>
           );
         })}
