@@ -19,7 +19,7 @@ async function getProducts(): Promise<Product[]> {
   return productList;
 }
 
-const heroImage = PlaceHolderImages.find(p => p.id === 'bread');
+const heroImage = PlaceHolderImages.find(p => p.id === 'vegetables');
 
 export default async function Home() {
   const products = await getProducts();
