@@ -7,17 +7,24 @@ import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut } from 'lucide-react';
+import { useEffect } from 'react';
 
 export default function ProfilePage() {
   const { appUser, user, loading } = useAuth();
   const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !appUser) {
+      router.push('/login');
+    }
+  }, [loading, appUser, router]);
 
   const handleSignOut = async () => {
     await auth.signOut();
     router.push('/login');
   };
 
-  if (loading) {
+  if (loading || !appUser) {
     return (
         <div className="flex items-center justify-center h-full p-4">
             <div className="w-full max-w-sm space-y-4">
@@ -38,11 +45,6 @@ export default function ProfilePage() {
             </div>
       </div>
     );
-  }
-
-  if (!appUser) {
-    router.push('/login');
-    return null;
   }
 
   const getInitials = (email: string | null | undefined) => {
